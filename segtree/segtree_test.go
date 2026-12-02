@@ -48,18 +48,18 @@ type MinMaxSum struct {
 
 func MakeSTTest(numsSize int, minNum, maxNum int) *STTest {
 	nums := GenerateNums(numsSize, minNum, maxNum)
-	initNode := func(val int) MinMaxSum {
+	makeLeaf := func(index int, val int) MinMaxSum {
 		return MinMaxSum{min: val, max: val, sum: val}
 	}
-	buildNode := func(leftChild, rightChild MinMaxSum, left, mid, right int) MinMaxSum {
+	mergeSegments := func(leftSeg, rightSeg MinMaxSum, left, mid, right int) MinMaxSum {
 		return MinMaxSum{
-			min: min(leftChild.min, rightChild.min),
-			max: max(leftChild.max, rightChild.max),
-			sum: leftChild.sum + rightChild.sum}
+			min: min(leftSeg.min, rightSeg.min),
+			max: max(leftSeg.max, rightSeg.max),
+			sum: leftSeg.sum + rightSeg.sum}
 	}
 	return &STTest{
 		nums:   nums,
-		stree:  New(nums, initNode, buildNode),
+		stree:  New(nums, makeLeaf, mergeSegments),
 		maxNum: maxNum,
 		minNum: minNum}
 }
